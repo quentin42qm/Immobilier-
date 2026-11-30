@@ -1,1 +1,8 @@
-# Immobilier-
+# Immobilier
+
+Page d'accueil : `index.html` (liens vers les applis).
+
+- `cap-epargne/` : **Cap Épargne**, budget et épargne, installable sur téléphone.
+- `comparateur-immo.html` : comparateur de biens immobiliers (achat résidence principale, Loire 42).
+
+En ligne via GitHub Pages (branche `main`, dossier racine) : https://quentin42qm.github.io/Immobilier-/
