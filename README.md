@@ -1,9 +1,11 @@
-# Immobilier
+# Mes applis
 
-Page d'accueil : `index.html` (liens vers les applis).
+Page d'accueil : `index.html` (liens vers les applis). Chaque appli a désormais son propre dépôt :
 
-- `cap-epargne/` : **Cap Épargne**, budget et épargne, installable sur téléphone.
-- `randos-raquettes/` : **Randos raquettes** autour du Rosay (carte IGN, tracés, temps, météo 7 jours, BERA, carnet de sorties, localisation, carte hors-ligne), installable sur téléphone. Icônes : `node render-icons.js`.
-- `comparateur-immo.html` : comparateur de biens immobiliers (achat résidence principale, Loire 42).
+| Appli | Dépôt | Adresse |
+|---|---|---|
+| Randos raquettes | [randos-raquettes](https://github.com/quentin42qm/randos-raquettes) | https://quentin42qm.github.io/randos-raquettes/ |
+| Cap Épargne | [cap-epargne](https://github.com/quentin42qm/cap-epargne) | https://quentin42qm.github.io/cap-epargne/ |
+| Comparateur immo | [comparateur-immo](https://github.com/quentin42qm/comparateur-immo) | https://quentin42qm.github.io/comparateur-immo/ |
 
 En ligne via GitHub Pages (branche `main`, dossier racine) : https://quentin42qm.github.io/Immobilier-/
