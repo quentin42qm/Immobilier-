@@ -430,7 +430,7 @@ function fillZ(z,n){if(!Array.isArray(z)||z.length!==n)throw new Error('ele');z=
  if(z.filter(v=>v!=null).length<n*0.7)throw new Error('ele');
  for(let i=0;i<n;i++)if(z[i]==null){let a=i-1,b=i+1;while(b<n&&z[b]==null)b++;z[i]=a<0?z[b]:b>=n?z[a]:z[a]+(z[b]-z[a])/(b-a);}return z;}
 async function eleIGN(pts){const lon=pts.map(p=>p[1].toFixed(6)).join('|'),lat=pts.map(p=>p[0].toFixed(6)).join('|');
- const j=await getJson(`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${lon}&lat=${lat}&resource=ign_rgealti_world&zonly=true`,15000);
+ const j=await getJson(`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${lon}&lat=${lat}&resource=ign_rge_alti_wld&zonly=true`,15000);
  return fillZ(j.elevations,pts.length);}
 async function eleOM(pts){let z=[];for(let i=0;i<pts.length;i+=100){const c=pts.slice(i,i+100);
  const j=await getJson(`https://api.open-meteo.com/v1/elevation?latitude=${c.map(p=>p[0].toFixed(5)).join(',')}&longitude=${c.map(p=>p[1].toFixed(5)).join(',')}`,15000);z=z.concat(j.elevation);}
@@ -449,7 +449,8 @@ async function computeDrives(){const todo=D.filter(h=>!h.noCar&&!drive[h.id]);le
  renderList();}
 
 async function getTrace(h){if(trace[h.id]&&trace[h.id].z)return trace[h.id];
- const r=await ign([h.s,...(h.via||[]),h.o],'pedestrian');if(hav(h.s.ll,r.ll[0])>10)r.ll.unshift(h.s.ll);if(h.o&&hav(h.o.ll,r.ll[r.ll.length-1])>10)r.ll.push(h.o.ll);const len=lengthOf(r.ll);let z=null,step=0,up=null,rs=null;
+ // tracé officiel intégré, sinon itinéraire calculé par l'IGN
+ const r=h.pts?{ll:h.pts.map(p=>[p[0],p[1]])}:await ign([h.s,...(h.via||[]),h.o],'pedestrian');if(hav(h.s.ll,r.ll[0])>10)r.ll.unshift(h.s.ll);if(h.o&&hav(h.o.ll,r.ll[r.ll.length-1])>10)r.ll.push(h.o.ll);const len=lengthOf(r.ll);let z=null,step=0,up=null,rs=null;
  try{const s=resample(r.ll,Math.min(120,Math.max(40,Math.round(len/30))));z=await getEle(s.pts,h.id);step=s.step;rs=s.pts;up=gain(z);}catch(e){z=null;}
  trace[h.id]={ll:r.ll.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]),len,z,step,up,rs:rs&&rs.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])};
  try{localStorage.setItem('rr-trace',JSON.stringify(trace));}catch(e){}
