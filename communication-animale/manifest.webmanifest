@@ -1,0 +1,16 @@
+{
+  "name": "Communication animale — formation",
+  "short_name": "Com. animale",
+  "description": "Formation interactive de communication animale : parcours en 15 modules, quiz, jeux photo, carnet de séances et fiches pratiques",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#24483e",
+  "theme_color": "#24483e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
